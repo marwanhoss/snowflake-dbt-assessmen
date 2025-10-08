@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: tpch
+    description: "Raw TPC-H benchmark data from the Snowflake sample database."
+    database: snowflake_sample_data
+    schema: tpch_sf1
+    tables:
+      - name: customer
+        description: "Raw table containing customer data."
+      - name: orders
+        description: "Raw table containing order data placed by customers."
+      - name: lineitem
+        description: "Raw table containing line item details for each order."

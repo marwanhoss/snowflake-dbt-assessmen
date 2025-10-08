@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging model for orders. It cleans the raw orders data and joins with customers to add the customer name."
+    columns:
+      - name: o_orderkey
+        description: "The primary key for orders."
+        tests:
+          - unique
+          - not_null
+      - name: customer_key
+        description: "Foreign key to the customer table."
+        tests:
+          - relationships:
+              field: c_custkey
+              to: source('tpch', 'customer')
+      - name: customer_name
+        description: "The name of the customer who placed the order."
+      - name: total_price
+        description: "The total price of the order."
+      - name: o_orderdate
+        description: "The date the order was placed."
+      - name: order_year
+        description: "The year the order was placed, extracted from o_orderdate."
